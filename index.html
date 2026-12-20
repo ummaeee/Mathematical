@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematical</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="pattern" aria-hidden="true"></canvas>
+<main><canvas id="scene" width="755" height="970" aria-label="Mathematical image interpretation"></canvas></main>
+<canvas id="graph-scene" aria-label="Curve and rectangle approximation" hidden></canvas>
+<div id="artwork-fade" aria-hidden="true"></div>
+<svg id="dial-ui" xmlns="http://www.w3.org/2000/svg" aria-label="Mathematical controls">
+  <defs>
+    <clipPath id="art-clip"><rect id="art-clip-rect"/></clipPath>
+    <linearGradient id="bandGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#e8e8e8"/>
+      <stop offset=".57" stop-color="#e8e8e8"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <image id="dial-art" clip-path="url(#art-clip)" href="assets/dial.webp"/>
+  <g id="direction-band" aria-hidden="true"><path id="band-upper"/><path id="band-lower"/></g>
+  <g id="ticks" aria-hidden="true"></g>
+  <g id="expression-items" aria-hidden="true"></g>
+  <g id="direction-items" aria-hidden="true"></g>
+  <g id="direction-markers" aria-hidden="true"></g>
+  <text id="value" dominant-baseline="central" aria-hidden="true">1</text>
+  <path id="expression-hit" class="dial-hit" role="slider" tabindex="0" aria-label="Expression" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-valuetext="Image"/>
+  <path id="direction-hit" class="dial-hit" role="slider" tabindex="0" aria-label="Division direction" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Vertical"/>
+  <path id="number-hit" class="dial-hit" role="slider" tabindex="0" aria-label="Number of divisions" aria-valuemin="1" aria-valuemax="100" aria-valuenow="1"/>
+  <rect id="number-space" class="number-space" aria-hidden="true"/>
+</svg>
+<header>
+  <span>Communication Design (2)</span>
+  <h1>Mathematical</h1>
+  <div class="header-right"><span>Song Min Ju</span><button id="fullscreen" aria-label="Toggle fullscreen" aria-pressed="false"><img src="icons/fullscreen-off.svg" alt=""></button></div>
+</header>
+<input id="range" type="range" min="1" max="100" value="1" hidden>
+<div id="status" role="status"></div>
+<script src="script.js"></script>
+<script src="dial.js"></script>
+</body>
+</html>

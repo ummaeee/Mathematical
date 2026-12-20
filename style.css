@@ -1,0 +1,100 @@
+/* 기존 폰트 파일을 fonts 폴더에 그대로 넣으세요. */
+@font-face {
+  font-family: 'MyFont';
+  src: url('fonts/Urbanist-VariableFont_wght.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --background: #fff;
+  --ink: #000;
+  --pattern-color: #cfcfcf;
+  --pattern-width: 0.6px;
+  /* 사진/그래픽의 중앙: Communication Design과 Mathematical 사이 */
+  --image-center: 28vw;
+  --image-height: 86.5dvh;
+  --image-max-width: 40vw;
+  --canvas-background: transparent;
+  /* 상단 텍스트 */
+  --header-inset: 20px;
+  --header-top: 18px;
+  --header-size: 16px;
+  --title-weight: 500;
+  --title-spacing: 0.01em;
+  --fullscreen-size: 24px;
+  /* 모든 다이얼 공통 좌표: 1920×1080을 기준으로 화면에 맞춰 조정.
+     숫자는 단위 없이 작성하며, 화면 크기에 따라 비례 조절됩니다. */
+  --dial-shift-x: 0;
+  --dial-shift-y: 0;
+  --dial-radius: 672;
+  --expression-offset: 216;
+  --direction-offset: 80;
+  --expression-step: 15;
+  --direction-step: 14;
+  --expression-size: 39;
+  --expression-min-size: 21;
+  --expression-weight: 500;
+  --expression-fade: 0.52;
+  --direction-size: 25;
+  --direction-min-size: 19;
+  --direction-fade: 0.50;
+  --band-width: 78;
+  --band-gap: 8;
+  --band-color: #e9e9e9;
+  --marker-size: 8;
+  --marker-gap: 39;
+  /* 기존 숫자 눈금의 색상, 길이, 두께를 유지 */
+  --tick-inset: 10px;
+  --tick-length: 15px;
+  --major-length: 27px;
+  --tick-color: #c5c5c5;
+  --major-color: #000;
+  --minor-width: 1.4;
+  --major-width: 2.5;
+  --value-size: 50px;
+  --value-offset: 72;
+  --value-weight: 500;
+  /* 다이얼 뒤의 넓은 흰색 페이드 */
+  --artwork-fade-width: 180;
+--artwork-fade-padding: 40;
+  /* Graph: 곡선과 막대 두께는 화면 px, 평활 반경은 원본 이미지 px */
+  --graph-curve-width: 1.5;
+  --graph-bar-width: 1;
+  --graph-baseline-width: 0.85;
+  --graph-smooth-radius: 16;
+  --graph-tail-length: 0.075; /* 사진 안쪽에서 끊긴 곡선을 연결하는 길이 (사진 폭/높이 대비) */
+  --graph-edge-margin: 0.045; /* 사진 가장자리에서 화면 끝으로 이어지는 곡선의 판정 범위 */
+  /* Point, Line 설정 (원본 755×970 기준 px) */
+  --line-width: 1.15;
+  --point-radius: 1.5;
+}
+* {box-sizing: border-box}
+html, body {margin:0; width:100%; height:100%; overflow:hidden; background:var(--background); color:var(--ink); font-family:'MyFont', sans-serif;}
+canvas, svg {display:block}
+[hidden] {display:none!important}
+#pattern, #graph-scene {position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
+#pattern {z-index:0; color:var(--pattern-color)}
+main {position:fixed; left:var(--image-center); top:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:1}
+#scene {height:min(var(--image-height),calc(var(--image-max-width)*970/755)); width:auto; aspect-ratio:755/970; background:var(--canvas-background)}
+#graph-scene {z-index:1}
+#artwork-fade {position:fixed; z-index:2; top:0; right:0; bottom:0; left:var(--fade-start,45%); pointer-events:none; background:linear-gradient(to right,transparent 0,var(--background) var(--fade-span,20vw),var(--background) 100%)}
+#dial-ui {position:fixed; inset:0; width:100%; height:100%; z-index:3; overflow:visible; pointer-events:none; user-select:none; touch-action:none}
+#dial-art {pointer-events:none}
+#direction-band path {fill:none;stroke:url(#bandGradient);pointer-events:none}
+#ticks .minor {stroke:var(--tick-color);stroke-width:var(--minor-width)}
+#ticks .major {stroke:var(--major-color);stroke-width:var(--major-width)}
+#expression-items text {fill:var(--ink);font-weight:var(--expression-weight);text-anchor:end;dominant-baseline:central}
+#direction-markers {fill:var(--ink)}
+#value {fill:var(--ink);font-size:var(--value-size);font-weight:var(--value-weight);font-variant-numeric:tabular-nums}
+.dial-hit {fill:none;stroke:transparent;pointer-events:stroke;cursor:ns-resize;touch-action:none;outline:none}
+.number-space {fill:transparent;pointer-events:all;cursor:ns-resize;touch-action:none}
+.dial-hit:focus-visible {stroke:rgba(0,0,0,.035)}
+header {position:fixed;z-index:4;top:var(--header-top);left:var(--header-inset);right:var(--header-inset);display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;font-size:var(--header-size);font-weight:var(--title-weight);letter-spacing:var(--title-spacing);pointer-events:none}
+header h1 {margin:0;text-align:center;font:inherit}
+.header-right {display:flex;align-items:center;justify-content:flex-end;gap:12px;white-space:nowrap}
+#fullscreen {pointer-events:auto; background:none; border:0; padding:0; width:var(--fullscreen-size); height:var(--fullscreen-size); cursor:pointer}
+#fullscreen img {display:block;width:100%;height:100%;object-fit:contain}
+#fullscreen:focus-visible {outline:1px solid #888;outline-offset:3px}
+#status {position:fixed;z-index:4;left:var(--header-inset);bottom:8px;font-size:11px;color:#777;white-space:pre-wrap;max-width:45vw;pointer-events:none}
+@media(max-aspect-ratio:5/4){:root{--image-center:28vw;--image-max-width:42vw;--header-size:clamp(10px,1.4vw,16px)}}
